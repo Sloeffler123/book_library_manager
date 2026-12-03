@@ -121,11 +121,11 @@ def test_add_read_date_to_book(db_connection, monkeypatch):
 def test_add_column_to_table(db_connection):
     add_book_data_helper(db_connection)
     cursor = db_connection.cursor()
-    new_table = ["Rating"]
-    add_column_to_table(new_table[0], db_connection)
+    new_column = ["Rating"]
+    add_column_to_table(new_column[0], db_connection)
     cursor.execute("SELECT name FROM pragma_table_info('books') WHERE name = 'Rating'")
     result = cursor.fetchone()
-    assert result[0] == new_table[0]
+    assert result[0] == new_column[0]
 
 
 def test_update_data_in_table(db_connection):
