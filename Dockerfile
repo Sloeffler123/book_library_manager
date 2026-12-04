@@ -5,8 +5,6 @@ WORKDIR /app
 RUN apt update
 RUN apt upgrade -y
 
-RUN apt-get install -y ca-certificates
-
 RUN apt-get install libzbar0 -y
 
 RUN apt install python3 python3-pip -y
